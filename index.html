@@ -174,6 +174,11 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px soli
 .dots{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:8px}
 .dt{width:8px;height:8px;border-radius:4px;border:0;background:var(--track);padding:0;transition:width .2s}
 .dt.on{width:22px;background:var(--ink)}
+.crow{display:flex;flex-direction:column;gap:7px;padding:14px 0}.crow+.crow{border-top:1px solid var(--line)}
+.cbars{display:flex;align-items:stretch;gap:4px;height:150px;margin:16px 0 0}
+.cb{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--mute);font-size:10px;font-weight:700}
+.cb i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;opacity:.35}
+.cb.on i{opacity:1}.cb.on{color:var(--ink)}
 .view{display:none}.view.on{display:block}
 @keyframes slFromR{from{transform:translateX(42px);opacity:0}to{transform:none;opacity:1}}@keyframes slFromL{from{transform:translateX(-42px);opacity:0}to{transform:none;opacity:1}}
 .view.sl-r{animation:slFromR .22s ease-out}.view.sl-l{animation:slFromL .22s ease-out}
@@ -327,7 +332,7 @@ function vHome(){const s=sums(),bal=balance();
   <button class="lnk" style="display:block;margin:12px auto 0" onclick="openAdj()">Sesuaikan dengan saldo bank</button>
  </section>
  <div class="qa">${qa('inArr','Pemasukan',"openSheet('in')")}${qa('outArr','Pengeluaran',"openSheet('out')")}${qa('chart','Rekap',"txMode='rekap';go('tx')")}${qa('pie','Anggaran','openBud()')}</div>
- ${budPrompt()}${homeCards()}${monthPanel()}${insBanner()}${vBud()}
+ ${budPrompt()}${gajiCard()}${homeCards()}${monthPanel()}${insBanner()}${vBud()}
  ${S.seed?'<button class="btn ghost" style="margin-top:6px" onclick="clearAll()">Hapus data contoh dan mulai dari kosong</button>':''}`}
 function homeCards(){const L=sortedCards();
  return`<div class="sh"><h2>Kartu kredit</h2>${L.length?`<button class="lnk" onclick="go('card')">Lihat semua</button>`:''}</div>
@@ -364,16 +369,60 @@ function vList(){const ch=[['all','Semua'],['in','Pemasukan'],['out','Pengeluara
  return`<div class="search">${ic('search',18)}<input id="q" type="search" placeholder="Cari catatan atau kategori" value="${esc(q)}" oninput="onQ(this.value)" aria-label="Cari catatan"></div>
  ${q.trim()?'<p class="hint" style="margin:0 4px 12px">Mencari di semua bulan</p>':mnav()}<div class="chips">${ch}</div>
  <section class="panel list" id="txlist">${txListHTML()}</section><button class="btn ghost" onclick="exportCsv()">Ekspor ke CSV</button>`}
+let rkView='flow',catPer='month',catRef=today(),catCur=null;
 function togRk(k){rkSel=rkSel===k?'':k;render()}
-function grp(t){const d=t.date;if(rk==='month')return d.slice(0,7);if(rk==='day')return d;const x=new Date(d+'T00:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return ds(x)}
-function glabel(k){const f=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});if(rk==='month')return new Date(k+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'});if(rk==='day')return new Date(k+'T00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});const a=new Date(k+'T00:00'),b=new Date(a);b.setDate(b.getDate()+6);return f(a)+' – '+f(b)}
-function vRekap(){const base=S.tx.filter(t=>!t.card&&!isAdj(t)),src=rk==='month'?base:base.filter(t=>t.date.startsWith(month())),g={};
+function grp(t){const d=t.date;if(rk==='year')return d.slice(0,4);if(rk==='month')return d.slice(0,7);if(rk==='day')return d;return wkStart(d)}
+function glabel(k){const f=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short'});if(rk==='year')return k;if(rk==='month')return new Date(k+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'});if(rk==='day')return new Date(k+'T00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});const a=new Date(k+'T00:00'),b=new Date(a);b.setDate(b.getDate()+6);return f(a)+' – '+f(b)}
+function yearMonths(L){const g={};L.forEach(t=>{const m=t.date.slice(0,7);g[m]=g[m]||{i:0,o:0};g[m][t.type==='in'?'i':'o']+=t.amount});
+ return`<div class="rkl">${Object.keys(g).sort().reverse().map(m=>{const x=g[m],n=x.i-x.o;return`<div class="item"><span class="t"><b style="text-transform:capitalize">${new Date(m+'-01T00:00').toLocaleDateString('id-ID',{month:'long'})}</b><small>Masuk ${rp(x.i)} · Keluar ${rp(x.o)}</small></span><span class="amt ${n<0?'out':'in'}">${n<0?'−':'+'}${rp(Math.abs(n))}</span></div>`}).join('')}</div>`}
+function vRekap(){const view=`<div class="seg">${[['flow','Arus kas'],['cat','Per kategori']].map(([k,l])=>`<button class="${rkView===k?'on':''}" onclick="rkView='${k}';render()">${l}</button>`).join('')}</div>`;
+ if(rkView==='cat')return view+vCatRekap();
+ const base=S.tx.filter(t=>!t.card&&!isAdj(t)),wide=rk==='month'||rk==='year',src=wide?base:base.filter(t=>t.date.startsWith(month())),g={};
  src.forEach(t=>{const k=grp(t);g[k]=g[k]||{i:0,o:0,l:[]};g[k][t.type==='in'?'i':'o']+=t.amount;g[k].l.push(t)});
  let keys=Object.keys(g).sort().reverse();if(rk==='month')keys=keys.slice(0,12);
  const mx=Math.max(1,...keys.map(k=>Math.max(g[k].i,g[k].o)));
- const modes=[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([k,l])=>`<button class="chip ${rk===k?'on':''}" onclick="rk='${k}';rkSel='';render()">${l}</button>`).join('');
- const rows=keys.map(k=>{const x=g[k],net=x.i-x.o;return`<div class="rk"><button class="rowbtn rkh" onclick="togRk('${k}')" aria-expanded="${rkSel===k}"><span class="rkt"><b style="text-transform:capitalize">${glabel(k)}</b><b class="amt ${net<0?'out':'in'}">${net<0?'−':'+'}${rp(Math.abs(net))}</b></span><span class="rkb"><i style="width:${x.i/mx*100}%;background:var(--good)"></i></span><span class="rkb"><i style="width:${x.o/mx*100}%;background:var(--bad)"></i></span><span class="meta"><span>Masuk ${rp(x.i)}</span><span>Keluar ${rp(x.o)}</span></span></button>${rkSel===k?`<div class="rkl">${x.l.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date)).map(txRow).join('')}</div>`:''}</div>`}).join('');
- return(rk==='month'?'':mnav())+`<div class="chips">${modes}</div><p class="hint" style="margin:-4px 4px 12px">Rekap menghitung uang masuk dan keluar dari saldo. Belanja pakai kartu dihitung saat tagihannya dibayar.</p><section class="panel list">${rows||'<div class="empty">Belum ada catatan untuk direkap.</div>'}</section>`}
+ const modes=[['day','Harian'],['week','Mingguan'],['month','Bulanan'],['year','Tahunan']].map(([k,l])=>`<button class="chip ${rk===k?'on':''}" onclick="rk='${k}';rkSel='';render()">${l}</button>`).join('');
+ const rows=keys.map(k=>{const x=g[k],net=x.i-x.o;return`<div class="rk"><button class="rowbtn rkh" onclick="togRk('${k}')" aria-expanded="${rkSel===k}"><span class="rkt"><b style="text-transform:capitalize">${glabel(k)}</b><b class="amt ${net<0?'out':'in'}">${net<0?'−':'+'}${rp(Math.abs(net))}</b></span><span class="rkb"><i style="width:${x.i/mx*100}%;background:var(--good)"></i></span><span class="rkb"><i style="width:${x.o/mx*100}%;background:var(--bad)"></i></span><span class="meta"><span>Masuk ${rp(x.i)}</span><span>Keluar ${rp(x.o)}</span></span></button>${rkSel===k?(rk==='year'?yearMonths(x.l):`<div class="rkl">${x.l.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date)).map(txRow).join('')}</div>`):''}</div>`}).join('');
+ return view+(wide?'':mnav())+`<div class="chips">${modes}</div><p class="hint" style="margin:-4px 4px 12px">Rekap menghitung uang masuk dan keluar dari saldo. Belanja pakai kartu dihitung saat tagihannya dibayar.${rk==='year'?' Ketuk satu tahun untuk melihat rincian per bulan.':''}</p><section class="panel list">${rows||'<div class="empty">Belum ada catatan untuk direkap.</div>'}</section>`}
+/* rekap per kategori */
+const wkStart=d=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return ds(x)};
+const perKey=(d,p)=>p==='week'?wkStart(d):p==='month'?d.slice(0,7):d.slice(0,4);
+function perShift(key,p,n){if(p==='week'){const x=new Date(key+'T00:00');x.setDate(x.getDate()+7*n);return ds(x)}if(p==='month'){const [y,m]=key.split('-');return ds(new Date(+y,+m-1+n,1)).slice(0,7)}return String(+key+n)}
+const perStart=(key,p)=>p==='week'?key:p==='month'?key+'-01':key+'-01-01';
+function perEnd(key,p){if(p==='week'){const x=new Date(key+'T00:00');x.setDate(x.getDate()+6);return ds(x)}return p==='month'?ds(new Date(+key.slice(0,4),+key.slice(5,7),0)):key+'-12-31'}
+function perLabel(key,p,short){const f=(d,o)=>d.toLocaleDateString('id-ID',o);
+ if(p==='week'){const a=new Date(key+'T00:00'),b=new Date(a);b.setDate(b.getDate()+6);if(short)return a.getDate()+'/'+(a.getMonth()+1);return a.getMonth()===b.getMonth()?a.getDate()+'–'+f(b,{day:'numeric',month:'short',year:'numeric'}):f(a,{day:'numeric',month:'short'})+' – '+f(b,{day:'numeric',month:'short',year:'numeric'})}
+ if(p==='month'){const d=new Date(key+'-01T00:00');return short?f(d,{month:'short'}):f(d,{month:'long',year:'numeric'})}return key}
+const firstDate=()=>S.tx.reduce((a,t)=>!a||t.date<a?t.date:a,'');
+function perNote(key,p){const f=firstDate();return f&&f>perStart(key,p)&&f<=perEnd(key,p)?'Data dimulai '+fdate(f)+' '+f.slice(0,4)+'.':''}
+const PERS=[['week','Minggu'],['month','Bulan'],['year','Tahun']],PREV={week:'minggu lalu',month:'bulan lalu',year:'tahun lalu'},UNIT={week:'minggu',month:'bulan',year:'tahun'};
+const catIncl=t=>!isAdj(t)&&!(t.type==='out'&&isPay(t));
+function catSums(p,key){const r={in:{},out:{}};S.tx.forEach(t=>{if(catIncl(t)&&perKey(t.date,p)===key)r[t.type][t.cat]=(r[t.type][t.cat]||0)+t.amount});return r}
+function perNav(fn){const key=perKey(catRef,catPer);
+ return`<div class="chips" style="justify-content:center">${PERS.map(([p,l])=>`<button class="chip ${catPer===p?'on':''}" onclick="catPer='${p}';${fn}">${l}</button>`).join('')}</div><div class="mrow"><div class="mnav"><button onclick="catRef=perStart(perShift(perKey(catRef,catPer),catPer,-1),catPer);${fn}" aria-label="Periode sebelumnya">${ic('chevL',16)}</button><span>${perLabel(key,catPer)}</span><button onclick="catRef=perStart(perShift(perKey(catRef,catPer),catPer,1),catPer);${fn}" aria-label="Periode berikutnya">${ic('chevR',16)}</button></div></div>`}
+function vCatRekap(){const key=perKey(catRef,catPer),cur=catSums(catPer,key),prev=catSums(catPer,perShift(key,catPer,-1)),note=perNote(key,catPer);
+ const sec=(ty,title)=>{const rows=Object.entries(cur[ty]).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((a,b)=>a+b[1],0),mx=rows.length?rows[0][1]:1,hasPrev=Object.keys(prev[ty]).length>0;
+  return`<div class="sh" style="margin-top:18px"><h2>${title}</h2><b class="num">${rp(tot)}</b></div><section class="panel list">${rows.length?rows.map(([c,v])=>{const pv=prev[ty][c]||0,d=v-pv,pc=pv?Math.round(d/pv*100):null,good=ty==='in'?d>=0:d<=0;
+   const cmp=pc===null?(hasPrev?'Baru di periode ini':''):pc===0?'Sama seperti '+PREV[catPer]:`<span class="${good?'pos':'neg'}">${d>0?'Naik':'Turun'} ${Math.abs(pc)}%</span> dari ${PREV[catPer]}`;
+   return`<button class="rowbtn crow" data-t="${ty}" data-c="${esc(c)}" onclick="catCur=[this.dataset.t,this.dataset.c];reCat()"><span class="rkt"><span>${cat(ty,c)[1]} ${esc(c)}</span><b class="num">${rp(v)}</b></span><span class="rkb"><i style="width:${v/mx*100}%;background:${ty==='in'?'var(--good)':'var(--bad)'}"></i></span><span class="meta"><span>${Math.round(v/tot*100)}% dari total</span><span>${cmp}</span></span></button>`}).join(''):'<div class="empty">Belum ada catatan di periode ini.</div>'}</section>`};
+ const run=key===perKey(today(),catPer)?'Periode ini masih berjalan, jadi perbandingan dengan '+PREV[catPer]+' belum penuh.':'';
+ return perNav('render()')+(note||run?`<p class="hint" style="text-align:center;margin:-4px 0 4px">${[note,run].filter(Boolean).join(' ')}</p>`:'')+sec('in','Pemasukan')+sec('out','Pengeluaran')+'<p class="hint" style="margin:10px 4px 0">Ketuk kategori untuk melihat grafik dan catatannya. Pengeluaran per kategori menghitung belanja pakai kartu sesuai kategorinya. Bayar tagihan kartu dan penyesuaian saldo tidak dihitung.</p>'}
+function reCat(){if(catCur)openCat(catCur[0],catCur[1])}
+function openCat(ty,c){catCur=[ty,c];const key=perKey(catRef,catPer),f=firstDate(),N=catPer==='week'?8:catPer==='month'?12:Math.min(6,Math.max(1,+key-+(f||key).slice(0,4)+1)),keys=[];
+ for(let i=N-1;i>=0;i--)keys.push(perShift(key,catPer,-i));
+ const val=k=>S.tx.filter(t=>catIncl(t)&&t.type===ty&&t.cat===c&&perKey(t.date,catPer)===k).reduce((a,t)=>a+t.amount,0),vals=keys.map(val),mx=Math.max(1,...vals),tot=vals[vals.length-1];
+ const valid=keys.map((k,i)=>[k,vals[i]]).filter(([k])=>!f||perEnd(k,catPer)>=f),avgV=valid.length?valid.reduce((a,b)=>a+b[1],0)/valid.length:0,u=UNIT[catPer];
+ const L=S.tx.filter(t=>catIncl(t)&&t.type===ty&&t.cat===c&&perKey(t.date,catPer)===key).slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
+ $('#sheet').innerHTML=`<h2>${esc(c)}</h2><p class="hint" style="margin-bottom:12px">${ty==='in'?'Pemasukan':'Pengeluaran'} per ${u}</p>${perNav('reCat()')}
+ <div class="val num" style="text-align:center">${money(tot)}</div>${perNote(key,catPer)?`<p class="hint" style="text-align:center">${perNote(key,catPer)}</p>`:''}
+ <div class="cbars">${keys.map((k,i)=>`<button class="cb ${i===keys.length-1?'on':''}" onclick="cbShow(this)" data-l="${esc(perLabel(k,catPer))}" data-v="${vals[i]}" aria-label="${esc(perLabel(k,catPer))}"><i style="height:${Math.max(2,vals[i]/mx*82)}%;background:${ty==='in'?'var(--good)':'var(--bad)'}"></i><span>${perLabel(k,catPer,true)}</span></button>`).join('')}</div>
+ <p class="hint" id="cbsel" style="text-align:center;margin-top:8px">Ketuk batang untuk melihat angkanya.</p>
+ <div class="sumrow"><div><div class="lbl">Rata-rata per ${u}</div><div class="val sm num">${money(Math.round(avgV))}</div></div><div><div class="lbl">Total ${N} ${u} terakhir</div><div class="val sm num">${money(vals.reduce((a,b)=>a+b,0))}</div></div></div>
+ <div class="sh" style="margin-top:20px"><h2>Catatan ${perLabel(key,catPer)}</h2></div><div>${L.length?L.map(txRow).join(''):'<div class="empty">Tidak ada catatan di periode ini.</div>'}</div>
+ <button class="btn ghost" style="margin-top:12px" onclick="closeSheet()">Tutup</button>`;$('#ov').classList.add('on')}
+function cbShow(b){document.querySelectorAll('.cb').forEach(x=>x.classList.toggle('on',x===b));$('#cbsel').textContent=b.dataset.l+': '+(hide?'Rp ••••••':rp(+b.dataset.v))}
+function gajiCard(){if(!S.tx.some(x=>x.type==='in'&&x.cat==='Gaji'))return'';const t=today(),sum=p=>S.tx.filter(x=>x.type==='in'&&x.cat==='Gaji'&&perKey(x.date,p)===perKey(t,p)).reduce((a,x)=>a+x.amount,0);
+ return`<div class="sh"><h2>Gaji</h2><button class="lnk" onclick="catPer='month';catRef=today();catCur=['in','Gaji'];reCat()">Lihat detail</button></div><section class="panel"><div class="sumrow" style="margin-top:0">${[['week','Minggu ini'],['month','Bulan ini'],['year','Tahun ini']].map(([p,l])=>`<div><div class="lbl">${l}</div><div class="val num" style="font-size:15px">${money(sum(p))}</div></div>`).join('')}</div></section>`}
 /* tampilan Cicilan */
 function vIns(){const act=S.ins.filter(x=>x.paid<x.ten),sisa=act.reduce((a,b)=>a+(b.ten-b.paid)*b.amt,0),bln=act.reduce((a,b)=>a+b.amt,0);
  const L=[...S.ins].sort((a,b)=>(a.paid>=a.ten)-(b.paid>=b.ten));
