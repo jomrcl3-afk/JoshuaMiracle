@@ -21,7 +21,7 @@ color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(s
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:600;font-size:15px;min-height:100vh;-webkit-font-smoothing:antialiased}
 html,body{touch-action:pan-y pinch-zoom}
-main{max-width:480px;margin:0 auto;padding:16px 16px 200px;overflow-x:clip}
+main{max-width:480px;margin:0 auto;padding:16px 16px 130px;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
 h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0}
@@ -63,9 +63,9 @@ h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0}
 .btn.sm{display:inline-flex;width:auto;padding:10px 16px;font-size:13px}
 .btn:disabled{opacity:.45}
 /* aksi cepat */
-.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--surface);border-radius:26px;padding:16px 6px;margin-top:14px;box-shadow:var(--shadow)}
-.qa button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-weight:700;padding:0}
-.qa i{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);font-style:normal}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border-radius:26px;padding:10px;margin-top:14px;box-shadow:var(--shadow)}
+.qa button{border:0;background:none;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--ink);font-weight:700;padding:4px;border-radius:18px}
+.qa i{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);font-style:normal}
 /* kartu kredit */
 .deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 14px;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
@@ -162,7 +162,7 @@ input::placeholder{color:var(--faint)}
 .phv{width:100%;aspect-ratio:1.62;border-radius:18px;background-size:cover;background-position:center;margin:4px 0 10px}
 .phrow{display:flex;gap:8px;flex-wrap:wrap}
 button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));background:var(--btn);color:var(--btn-ink);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:30;display:none;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:var(--btn);color:var(--btn-ink);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:30;display:none;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast button{border:0;background:none;color:inherit;font-weight:800;margin-left:10px;padding:0;text-decoration:underline}
 .car{--pk:40px;position:relative;overflow:hidden;padding:var(--pk) 0;margin:-6px 0 10px;touch-action:none}
 .car .sizer{aspect-ratio:1.62;width:100%}
@@ -179,13 +179,13 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px soli
 .cb{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--mute);font-size:10px;font-weight:700}
 .cb i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;opacity:.35}
 .cb.on i{opacity:1}.cb.on{color:var(--ink)}
-.qbar,.dock .nav{width:min(100%,340px)}.dock .nav{justify-content:space-between}
+.qbar,.drow{width:min(100%,360px)}.drow{display:flex;gap:8px;align-items:center}.dock .nav{flex:1;min-width:0;justify-content:space-between}.dock .nav button{min-width:44px;padding:0 10px}.dock .nav button.on{padding:0 14px}.qplus{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .2s}.qplus:active{transform:scale(.92)}body.qo .qplus{transform:rotate(45deg)}.qbar{animation:up .22s ease}.qcard{display:flex;gap:8px;align-items:center;margin-bottom:8px}.qseg{flex:1;margin:0;background:var(--surface);border:1px solid var(--line)}.qseg button{padding:8px 10px}.qx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}.qx svg{transform:rotate(45deg)}.qprev .lnk{padding:0;font-size:13px;color:var(--accent);text-decoration:underline}
 .qwrap{max-width:448px;margin:0 auto;pointer-events:auto}
 .quick{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-.quick:focus-within{border-color:var(--accent)}.quick .rb{width:40px;height:40px;background:var(--btn);color:var(--btn-ink);border-color:transparent;transition:transform .15s}.quick .rb:active{transform:scale(.92)}
+.quick:focus-within{border-color:var(--accent)}.quick .qsend{width:40px;height:40px;background:var(--btn);color:var(--btn-ink);border-color:transparent;transition:transform .15s}.quick .rb:active{transform:scale(.92)}
 .quick input{border:0;background:none;padding:10px 0;font-size:15px;border-radius:0}.quick input:focus{border:0}.quick input:focus-visible{outline:none}
 .qprev{margin:0 0 8px;padding:9px 14px;font-size:13px;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.qprev b{color:var(--ink)}
-body.qf .nav{display:none}
+body.qf .drow{display:none}body.qo .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
 .view{display:none}.view.on{display:block}
 @keyframes slFromR{from{transform:translateX(42px);opacity:0}to{transform:none;opacity:1}}@keyframes slFromL{from{transform:translateX(-42px);opacity:0}to{transform:none;opacity:1}}
 .view.sl-r{animation:slFromR .22s ease-out}.view.sl-l{animation:slFromL .22s ease-out}
@@ -206,8 +206,8 @@ body.qf .nav{display:none}
  <section class="view" id="v-ins"></section>
  <section class="view" id="v-card"></section>
 </main>
-<div class="dock"><div class="qbar" id="qbar"><div class="qwrap"><p class="qprev" id="qprev" hidden></p><div class="quick"><input id="qin" placeholder="Ketik cepat: makan 25rb tlj" autocomplete="off" enterkeyhint="send" aria-label="Ketik cepat" oninput="qPrev()" onfocus="qFocus(1)" onblur="setTimeout(()=>qFocus(0),150)" onkeydown="if(event.key==='Enter'){event.preventDefault();qSave()}"><button class="rb pri sm" style="width:40px;height:40px" onmousedown="event.preventDefault()" onclick="qSave()" aria-label="Catat"></button></div></div></div>
-<nav class="nav" id="nav" aria-label="Menu utama"></nav></div>
+<div class="dock"><div class="qbar" id="qbar" hidden><p class="qprev" id="qprev"></p><div class="qcard"><div class="seg qseg" id="qseg"><button class="on" data-t="out" onmousedown="event.preventDefault()" onclick="qType('out')">Pengeluaran</button><button data-t="in" onmousedown="event.preventDefault()" onclick="qType('in')">Pemasukan</button></div><button class="qx" onmousedown="event.preventDefault()" onclick="qOpen(0)" aria-label="Tutup"></button></div><div class="quick"><input id="qin" placeholder="makan 25rb tlj" autocomplete="off" enterkeyhint="send" aria-label="Ketik catatan" oninput="qPrev()" onfocus="qFocus(1)" onblur="setTimeout(()=>qFocus(0),150)" onkeydown="if(event.key==='Enter'){event.preventDefault();qSave()}else if(event.key==='Escape')qOpen(0)"><button class="rb qsend" onmousedown="event.preventDefault()" onclick="qSave()" aria-label="Catat"></button></div></div>
+<div class="drow"><nav class="nav" id="nav" aria-label="Menu utama"></nav><button class="qplus" id="qplus" onclick="qOpen(!document.body.classList.contains('qo'))" aria-label="Catat pemasukan atau pengeluaran"></button></div></div>
 <div class="ov" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -337,10 +337,9 @@ function vHome(){const s=sums(),bal=balance();
   <div class="bal-top"><small>Sisa uang</small>${mnavInline()}${eyeBtn()}</div>
   <div class="big num">${hide?'Rp ••••••':(bal<0?'−':'')+rp(Math.abs(bal))}</div>
   <div class="flow"><div><span class="dot g">${ic('inArr',16)}</span><span>Pemasukan<b class="num">${money(s.i)}</b></span></div><div><span class="dot r">${ic('outArr',16)}</span><span>Pengeluaran<b class="num">${money(s.o)}</b></span></div></div>
-  <button class="btn" onclick="openSheet('out')">${ic('plus',18)} Catat transaksi</button>
-  <button class="lnk" style="display:block;margin:12px auto 0" onclick="openAdj()">Sesuaikan dengan saldo bank</button>
+  <button class="lnk" style="display:block;margin:16px auto 0" onclick="openAdj()">Sesuaikan dengan saldo bank</button>
  </section>
- <div class="qa">${qa('inArr','Pemasukan',"openSheet('in')")}${qa('outArr','Pengeluaran',"openSheet('out')")}${qa('chart','Rekap',"txMode='rekap';go('tx')")}${qa('pie','Anggaran','openBud()')}</div>
+ <div class="qa">${qa('chart','Rekap',"txMode='rekap';go('tx')")}${qa('pie','Anggaran','openBud()')}</div>
  ${budPrompt()}${gajiCard()}${homeCards()}${monthPanel()}${insBanner()}${vBud()}
  ${S.seed?'<button class="btn ghost" style="margin-top:6px" onclick="clearAll()">Hapus data contoh dan mulai dari kosong</button>':''}`}
 function homeCards(){const L=sortedCards();
@@ -366,7 +365,7 @@ function vBud(){const b=S.bud||{},names=Object.keys(b).filter(n=>b[n]>0);if(!nam
  const rows=names.map(n=>{const sp=by[n]||0,pc=Math.round(sp/b[n]*100),over=sp>b[n];return`<div class="bud"><div class="meta" style="color:var(--ink)"><span>${esc(n)}</span><span class="num">${rp(sp)} / ${rp(b[n])}</span></div>${tickP(pc,24,over?'over':'')}<div class="meta"><span class="${over?'neg':''}">${over?'Lewat '+rp(sp-b[n]):'Sisa '+rp(b[n]-sp)}</span><span>${pc}%</span></div></div>`}).join('');
  return`<div class="sh"><h2>Anggaran</h2><button class="lnk" onclick="openBud()">Atur</button></div><section class="panel">${rows}</section>`}
 /* tampilan Catatan */
-function vTx(){return`<div class="ph"><h1>Catatan</h1><button class="rb pri" onclick="openSheet('out')" aria-label="Catat baru">${ic('plus',20)}</button></div>
+function vTx(){return`<div class="ph"><h1>Catatan</h1></div>
  <div class="seg">${[['list','Daftar'],['rekap','Rekap']].map(([k,l])=>`<button class="${txMode===k?'on':''}" onclick="txMode='${k}';render()">${l}</button>`).join('')}</div>${txMode==='rekap'?vRekap():vList()}`}
 function txRow(t){const c=cat(t.type,t.cat),cc=!!t.card;return`<button class="item rowbtn" onclick="openEdit('${t.id}')"><span class="ico">${cc?ic('card'):c[1]}</span><span class="t"><b>${esc(t.note||t.cat)}</b><small>${esc(t.cat)} · ${fdate(t.date)}${cc?' · via '+esc(ccName(t)):''}</small></span><span class="amt ${cc||isAdj(t)?'':t.type}">${t.type==='in'?'+':'−'}${rp(t.amount)}</span></button>`}
 function txListHTML(){const ql=q.trim().toLowerCase();let L=S.tx.slice().reverse();
@@ -542,12 +541,17 @@ function parseQuick(raw){let s=' '+raw.trim()+' ',type='out',card=null,miss='',d
  for(const t of type==='in'?['in']:['out','in']){if(lw.length>1&&(c=find(t,lw[0]+' '+lw[1]))){used=2;type=t;break}if(lw.length&&(c=find(t,lw[0]))){used=1;type=t;break}}
  if(!c&&type==='out'&&lw.length&&QALIAS[lw[0]]&&catList('out').some(x=>x[0]===QALIAS[lw[0]])){c=cat('out',QALIAS[lw[0]]);used=0}
  const note=w.slice(used).join(' ');return{type,cat:c?c[0]:'Lainnya',amt,note:note?note[0].toUpperCase()+note.slice(1):'',date,card:type==='out'?card:null,miss}}
-const QHELP='Contoh: <b>makan 25rb tlj</b> · <b>+gaji 550rb mansell</b> · <b>bensin 50rb @bni</b> · <b>parkir 2000 kemarin</b>';
-function qFocus(on){document.body.classList.toggle('qf',!!on);qPrev()}
-function qPrev(){const e=$('#qprev'),i=$('#qin'),r=parseQuick(i.value),f=document.activeElement===i;
- if(!r){e.innerHTML=QHELP;e.hidden=!f;return}e.hidden=false;
+const QHELP={out:'Contoh: <b>makan 25rb tlj</b> · <b>bensin 50rb @bni</b> · <b>parkir 2000 kemarin</b>',in:'Contoh: <b>gaji 5jt</b> · <b>bonus 500rb kemarin</b> · <b>jual hp 1,2jt</b>'};
+let qt='out';
+function qVal(){const v=$('#qin').value;return qt==='in'&&v.trim()&&!/^\s*\+/.test(v)?'+'+v:v}
+function qType(t){qt=t;document.querySelectorAll('#qseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#qin').placeholder=t==='in'?'gaji 5jt':'makan 25rb tlj';qPrev();$('#qin').focus()}
+function qOpen(on){document.body.classList.toggle('qo',!!on);$('#qbar').hidden=!on;$('#qplus').setAttribute('aria-expanded',!!on);if(on){qPrev();$('#qin').focus()}else{$('#qin').value='';$('#qin').blur();document.body.classList.remove('qf')}}
+function qFocus(on){document.body.classList.toggle('qf',!!on);if(!on&&!$('#qin').value.trim()&&document.activeElement!==$('#qin'))qOpen(0);else qPrev()}
+function qFull(){const t=qt;qOpen(0);openSheet(t)}
+function qPrev(){const e=$('#qprev'),r=parseQuick(qVal());
+ if(!r){e.innerHTML=QHELP[qt]+' · <button class="lnk" onmousedown="event.preventDefault()" onclick="qFull()">Pakai form lengkap</button>';return}
  e.innerHTML=`${r.type==='in'?'Pemasukan':'Pengeluaran'} · <b>${esc(r.cat)}</b> · ${r.amt?'<b>'+rp(r.amt)+'</b>':'<span class="neg">nominal belum ada</span>'}${r.note?' · '+esc(r.note):''}${r.card?' · via '+esc(r.card.name):''}${r.miss?' · <span class="neg">kartu "'+esc(r.miss)+'" tidak ada</span>':''}${r.date!==today()?' · kemarin':''}`}
-function qSave(){const i=$('#qin'),r=parseQuick(i.value);if(!r){i.focus();return}if(!r.amt||r.miss){qPrev();return}
+function qSave(){const i=$('#qin'),r=parseQuick(qVal());if(!r){i.focus();return}if(!r.amt||r.miss){qPrev();return}
  undo=JSON.stringify(S);const x={id:uid(),type:r.type,cat:r.cat,amount:r.amt,note:r.note,date:r.date};if(r.card){x.card=r.card.id;x.cn=r.card.name}S.tx.push(x);txEffect(x,1);ym=r.date.slice(0,7);save();render();
  i.value='';qPrev();toast('Tercatat: '+r.cat+' '+rp(r.amt)+(r.card?' via '+r.card.name:''),1)}
 function payAmt(c,v){if(v<=0)return;v=Math.min(v,cSisa(c));c.paidAmt=(c.paidAmt||0)+v;c.paid=c.paidAmt>=c.amt;S.tx.push({id:uid(),type:'out',cat:'Kartu kredit',amount:v,note:'Bayar '+c.name,date:today(),pay:c.id});save();render();toast(c.paid?'Tagihan lunas, lega!':'Terbayar '+rp(v)+'. Sisa '+rp(cSisa(c)))}
@@ -662,7 +666,7 @@ function submit(){const t=form.type,g=id=>(($('#'+id)||{}).value||''),num=id=>+g
   else if(form.photoDel&&photos[id]){delete photos[id];savePhotos()}
   cardSel=id;tab='card'}
  save();closeSheet();render();toast(msg)}
-applyTheme();$('#b-sync').innerHTML=ic('cloud',19);$('#qbar .rb').innerHTML=ic('send',17);$('#b-bell').insertAdjacentHTML('afterbegin',ic('bell',19));
+applyTheme();$('#b-sync').innerHTML=ic('cloud',19);$('#qbar .qsend').innerHTML=ic('send',17);$('#qplus').innerHTML=ic('plus',24);$('#qbar .qx').innerHTML=ic('plus',18);$('#b-bell').insertAdjacentHTML('afterbegin',ic('bell',19));
 try{localStorage.removeItem('cashflow-inbox')}catch(e){}
 S=load();render();pull();
 </script></body></html>
