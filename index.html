@@ -41,6 +41,7 @@ h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0}
 .lbl{font-size:13px;color:var(--mute)}
 .val{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
 .val.sm{font-size:17px}
+.cact{margin-left:auto;color:var(--mute);display:grid;place-items:center;flex:none}.cdel{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
 .hint{color:var(--mute);font-size:13px;line-height:1.5;margin:4px 0 0}
 .sumrow{display:flex;gap:10px;margin-top:14px}.sumrow>div{flex:1;min-width:0}
 /* kartu saldo */
@@ -63,8 +64,8 @@ h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0}
 .btn.sm{display:inline-flex;width:auto;padding:10px 16px;font-size:13px}
 .btn:disabled{opacity:.45}
 /* aksi cepat */
-.qa{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border-radius:26px;padding:10px;margin-top:14px;box-shadow:var(--shadow)}
-.qa button{border:0;background:none;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--ink);font-weight:700;padding:4px;border-radius:18px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);border-radius:26px;padding:10px;margin-top:14px;box-shadow:var(--shadow)}
+.qa button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--ink);font-weight:700;padding:4px;border-radius:18px}
 .qa i{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);font-style:normal}
 /* kartu kredit */
 .deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 14px;scrollbar-width:none}
@@ -185,7 +186,7 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px soli
 .quick:focus-within{border-color:var(--accent)}.quick .qsend{width:40px;height:40px;background:var(--btn);color:var(--btn-ink);border-color:transparent;transition:transform .15s}.quick .rb:active{transform:scale(.92)}
 .quick input{border:0;background:none;padding:10px 0;font-size:15px;border-radius:0}.quick input:focus{border:0}.quick input:focus-visible{outline:none}
 .qprev{margin:0 0 8px;padding:9px 14px;font-size:13px;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.qprev b{color:var(--ink)}
-body.qf .drow{display:none}body.qo .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
+body.qf .drow{display:none}body.qo .toast,body:has(.ov.on) .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
 .view{display:none}.view.on{display:block}
 @keyframes slFromR{from{transform:translateX(42px);opacity:0}to{transform:none;opacity:1}}@keyframes slFromL{from{transform:translateX(-42px);opacity:0}to{transform:none;opacity:1}}
 .view.sl-r{animation:slFromR .22s ease-out}.view.sl-l{animation:slFromL .22s ease-out}
@@ -256,7 +257,7 @@ const CATS={
  in:[['Gaji',ic('work'),PAL[0]],['Bonus',ic('gift'),PAL[3]],['Usaha',ic('bag'),PAL[2]],['Investasi',ic('trend'),PAL[4]],['Lainnya',ic('dots'),PAL[7]],['Penyesuaian',ic('scale'),PAL[7]]],
  out:[['Makan',ic('food'),PAL[3]],['Transport',ic('bus'),PAL[0]],['Belanja',ic('cart'),PAL[1]],['Rumah',ic('home'),PAL[4]],['Hiburan',ic('play'),PAL[5]],['Kesehatan',ic('heart'),PAL[2]],['Lainnya',ic('dots'),PAL[7]],['Cicilan',ic('target'),PAL[6]],['Kartu kredit',ic('card'),'#4f7fe0'],['Penyesuaian',ic('scale'),PAL[7]]]};
 const MANUAL={in:5,out:7};
-const cat=(t,n)=>CATS[t].find(c=>c[0]===n)||[n,ic('tag'),PAL[hsh(n)%PAL.length]];
+const cat=(t,n)=>{const b=CATS[t].find(c=>c[0]===n);if(b)return b;const f=S.cc&&S.cc.from&&S.cc.from[t+'|'+n],o=f&&CATS[t].find(c=>c[0]===f);return o?[n,o[1],o[2]]:[n,ic('tag'),PAL[hsh(n)%PAL.length]]};
 const CCOL={graphite:['#2c2e34','#111215'],slate:['#5d6b7d','#2a323d'],navy:['#2a4677','#131b30'],sky:['#6c93d6','#34558f'],violet:['#5b5fc7','#2c2e6b'],teal:['#3c8d93','#1d4a50'],sage:['#5f8f7d','#2b453c'],forest:['#3f6b45','#1c3320'],plum:['#7a5ba0','#382a52'],wine:['#8a3a4a','#40161f'],rose:['#c77a8d','#6f3a4a'],red:['#c9504f','#6e2222'],amber:['#d08a3c','#7a4a17'],sand:['#c4a067','#7f6235'],gold:['#b8963e','#5f4b19']};
 const CNAME={graphite:'grafit',slate:'abu kebiruan',navy:'biru tua',sky:'biru langit',violet:'nila',teal:'hijau toska',sage:'hijau sage',forest:'hijau tua',plum:'ungu',wine:'merah anggur',rose:'merah muda',red:'merah',amber:'oranye',sand:'pasir',gold:'emas'};
 const isHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
@@ -298,7 +299,7 @@ const money=n=>hide?'Rp ••••••':rp(n);
 function togHide(){hide=!hide;try{localStorage.setItem('cashflow-hide',hide?'1':'0')}catch(e){}render()}
 function eyeBtn(){return`<button class="rb sm" onclick="togHide()" aria-label="${hide?'Tampilkan':'Sembunyikan'} nominal">${ic(hide?'eyeoff':'eye',18)}</button>`}
 /* hitungan */
-const catList=t=>CATS[t].slice(0,MANUAL[t]).concat((S.cc&&S.cc[t]||[]).map(n=>cat(t,n)));
+const catList=t=>{const h=(S.cc&&S.cc.hid&&S.cc.hid[t])||[],o=S.cc&&S.cc.ord&&S.cc.ord[t],L=CATS[t].slice(0,MANUAL[t]).filter(c=>!h.includes(c[0])).concat((S.cc&&S.cc[t]||[]).map(n=>cat(t,n)));if(!o)return L;const ix=n=>{const i=o.indexOf(n);return i<0?1e4:i};return L.map((c,i)=>[c,i]).sort((a,b)=>ix(a[0][0])-ix(b[0][0])||a[1]-b[1]).map(x=>x[0])};
 const isPay=t=>!t.card&&(!!t.pay||t.cat==='Kartu kredit');
 const ccName=t=>(S.cards.find(c=>c.id===t.card)||{}).name||t.cn||'kartu';
 function txEffect(t,sg){const id=t.card||t.pay,c=id&&S.cards.find(x=>x.id===id);if(!c)return;if(t.card)c.amt=Math.max(0,c.amt+sg*t.amount);else c.paidAmt=Math.max(0,(c.paidAmt||0)+sg*t.amount);c.paid=(c.paidAmt||0)>=c.amt}
@@ -339,7 +340,7 @@ function vHome(){const s=sums(),bal=balance();
   <div class="flow"><div><span class="dot g">${ic('inArr',16)}</span><span>Pemasukan<b class="num">${money(s.i)}</b></span></div><div><span class="dot r">${ic('outArr',16)}</span><span>Pengeluaran<b class="num">${money(s.o)}</b></span></div></div>
   <button class="lnk" style="display:block;margin:16px auto 0" onclick="openAdj()">Sesuaikan dengan saldo bank</button>
  </section>
- <div class="qa">${qa('chart','Rekap',"txMode='rekap';go('tx')")}${qa('pie','Anggaran','openBud()')}</div>
+ <div class="qa">${qa('chart','Rekap',"txMode='rekap';go('tx')")}${qa('pie','Anggaran','openBud()')}${qa('tag','Kategori',"openCats('out')")}</div>
  ${budPrompt()}${gajiCard()}${homeCards()}${monthPanel()}${insBanner()}${vBud()}
  ${S.seed?'<button class="btn ghost" style="margin-top:6px" onclick="clearAll()">Hapus data contoh dan mulai dari kosong</button>':''}`}
 function homeCards(){const L=sortedCards();
@@ -609,6 +610,40 @@ function exportCsv(){const qv=v=>'"'+String(v).replace(/"/g,'""')+'"';
  const rows=[['TRANSAKSI'],['Tanggal','Tipe','Kategori','Nominal','Catatan','Dibayar dengan'],...S.tx.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type==='in'?'Pemasukan':'Pengeluaran',t.cat,t.amount,t.note||'',t.card?ccName(t):t.type==='out'?'Saldo':'']),[],['CICILAN'],['Nama','Per bulan','Tenor','Terbayar'],...S.ins.map(x=>[x.name,x.amt,x.ten,x.paid]),[],['KARTU KREDIT'],['Nama','Tagihan','Terbayar','Jatuh tempo','Lunas'],...S.cards.map(c=>[c.name,c.amt,c.paid?c.amt:(c.paidAmt||0),c.due,c.paid?'Ya':'Belum'])];
  const blob=new Blob(['﻿'+rows.map(r=>r.map(qv).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cashflow.csv';document.body.appendChild(a);a.click();a.remove();toast('File CSV diunduh')}
 function toast(m,u){const e=$('#toast');e.innerHTML=esc(m)+(u?'<button onclick="doUndo()">Urungkan</button>':'');e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
+/* kelola kategori */
+const CLOCK=['Lainnya','Penyesuaian','Kartu kredit','Cicilan'];let catT='out',catEd=null,catMv='Lainnya',catMerge='';
+function ccFix(){S.cc=S.cc||{in:[],out:[]};['in','out'].forEach(t=>S.cc[t]=S.cc[t]||[]);S.cc.hid=S.cc.hid||{};['in','out'].forEach(t=>S.cc.hid[t]=S.cc.hid[t]||[]);S.cc.from=S.cc.from||{};return S.cc}
+const isBase=(t,n)=>CATS[t].slice(0,MANUAL[t]).some(c=>c[0]===n);
+const findCat=(t,n)=>catList(t).find(c=>c[0].toLowerCase()===n.toLowerCase());
+const catUse=(t,n)=>S.tx.filter(x=>x.type===t&&x.cat===n&&!isPay(x)).length;
+function addCatName(t,n){const c=ccFix();n=n.trim();if(!n||findCat(t,n))return;if(isBase(t,n))c.hid[t]=c.hid[t].filter(x=>x!==n);else c[t].push(n)}
+function dropCat(t,n){const c=ccFix();if(isBase(t,n)){if(!c.hid[t].includes(n))c.hid[t].push(n)}else c[t]=c[t].filter(x=>x!==n)}
+function openCats(t){catT=t||catT;catEd=null;const L=catList(catT);
+ $('#sheet').innerHTML=`<h2>Kategori</h2><p class="hint">Ketuk kategori untuk mengganti nama atau menghapusnya.</p><div class="seg" style="margin-top:12px">${[['out','Pengeluaran'],['in','Pemasukan']].map(([k,l])=>`<button class="${catT===k?'on':''}" onclick="openCats('${k}')">${l}</button>`).join('')}</div>
+ <div>${L.map(c=>{const n=catUse(catT,c[0]),lock=CLOCK.includes(c[0]);return`<button class="item rowbtn" data-n="${esc(c[0])}" ${lock?'disabled':''} onclick="editCat(this.dataset.n)"><span class="ico">${c[1]}</span><span class="t"><b>${esc(c[0])}</b><small>${n?n+' catatan':'Belum dipakai'}${lock?' · bawaan, tidak bisa diubah':''}</small></span>${lock?'':`<span class="cact">${ic('edit',18)}</span>`}</button>`}).join('')}</div>
+ <label class="fl" for="f_addcat">Tambah kategori ${catT==='in'?'pemasukan':'pengeluaran'}</label><div class="two" style="align-items:center"><input id="f_addcat" maxlength="20" placeholder="Contoh: Hewan peliharaan" onkeydown="if(event.key==='Enter')catAdd()"><button class="btn sm" style="flex:none" onclick="catAdd()">Tambah</button></div><p class="err" id="err"></p>
+ <button class="btn ghost" style="margin-top:6px" onclick="closeSheet()">Selesai</button>`;$('#ov').classList.add('on')}
+function catAdd(){const n=$('#f_addcat').value.trim();if(!n)return;if(CLOCK.includes(n)||findCat(catT,n)){$('#err').textContent='Kategori "'+n+'" sudah ada.';return}addCatName(catT,n);save();render();openCats(catT);toast('Kategori '+n+' ditambahkan')}
+function editCat(n){catEd=n;catMv='Lainnya';catMerge='';const k=catUse(catT,n),others=catList(catT).filter(c=>c[0]!==n);
+ $('#sheet').innerHTML=`<h2>Ubah kategori</h2><label class="fl" for="f_cname">Nama</label><input id="f_cname" maxlength="20" value="${esc(n)}" oninput="catMerge='';$('#csave').textContent='Simpan';$('#err').textContent=''"><p class="hint" style="margin:6px 4px 0">${k?k+' catatan dengan kategori ini ikut berganti nama.':'Belum ada catatan dengan kategori ini.'}</p><p class="err" id="err"></p>
+ <div class="two"><button class="btn ghost" onclick="openCats()">Batal</button><button class="btn" id="csave" onclick="catRename()">Simpan</button></div>
+ <div class="cdel"><b style="font-size:15px">Hapus kategori</b>${k?`<p class="hint">Ada ${k} catatan di kategori ini. Pindahkan ke:</p><div class="chips" id="cmove" style="margin:10px 0 4px">${others.map(c=>`<button type="button" class="chip ${c[0]==='Lainnya'?'on':''}" data-c="${esc(c[0])}" onclick="catMv=this.dataset.c;document.querySelectorAll('#cmove .chip').forEach(b=>b.classList.toggle('on',b===this))">${c[1]} ${esc(c[0])}</button>`).join('')}</div>`:'<p class="hint">Kategori ini belum dipakai, jadi aman dihapus.</p>'}
+ <button class="btn danger" onclick="catDelete()">${ic('trash',18)} Hapus kategori</button></div>`}
+function catRename(){const old=catEd,t=catT,n=$('#f_cname').value.trim().replace(/\s+/g,' ');if(!n||n===old){openCats();return}
+ if(CLOCK.includes(n)){$('#err').textContent='Nama "'+n+'" dipakai aplikasi. Pilih nama lain.';return}
+ const ex=findCat(t,n),nn=ex&&ex[0]!==old?ex[0]:n;
+ if(ex&&ex[0]!==old&&catMerge!==nn){catMerge=nn;$('#err').textContent='Kategori "'+nn+'" sudah ada. Tekan Gabungkan untuk menyatukan keduanya.';$('#csave').textContent='Gabungkan';return}
+ undo=JSON.stringify(S);const c=ccFix(),idx=c[t].indexOf(old),ord=catList(t).map(x=>x[0]),oi=ord.indexOf(old);c.ord=c.ord||{};c.ord[t]=ex&&ex[0]!==old?ord.filter(x=>x!==old):ord.map(x=>x===old?nn:x);
+ S.tx.forEach(x=>{if(x.type===t&&x.cat===old)x.cat=nn});
+ if(t==='out'&&S.bud&&S.bud[old]!=null){if(S.bud[nn]==null)S.bud[nn]=S.bud[old];delete S.bud[old]}
+ const fromLook=isBase(t,old)?old:c.from[t+'|'+old];delete c.from[t+'|'+old];
+ if(ex&&ex[0]!==old){dropCat(t,old)}
+ else if(ex){/* hanya beda huruf besar kecil */if(idx>=0)c[t][idx]=nn;else{dropCat(t,old);addCatName(t,nn)}}
+ else{if(isBase(t,old))c.hid[t].push(old);if(isBase(t,nn))c.hid[t]=c.hid[t].filter(x=>x!==nn);else if(idx>=0)c[t][idx]=nn;else c[t].push(nn);if(fromLook&&!isBase(t,nn))c.from[t+'|'+nn]=fromLook}
+ QH=null;save();render();openCats(t);toast((ex&&ex[0]!==old?'Digabung ke ':'Diganti jadi ')+nn,1)}
+function catDelete(){const n=catEd,t=catT,to=catUse(t,n)?catMv:'';undo=JSON.stringify(S);
+ if(to)S.tx.forEach(x=>{if(x.type===t&&x.cat===n)x.cat=to});if(t==='out'&&S.bud)delete S.bud[n];
+ const c=ccFix();delete c.from[t+'|'+n];if(c.ord&&c.ord[t])c.ord[t]=c.ord[t].filter(x=>x!==n);dropCat(t,n);QH=null;save();render();openCats(t);toast('Kategori '+n+' dihapus'+(to?', catatan pindah ke '+to:''),1)}
 function doUndo(){if(undo){S=JSON.parse(undo);undo=null;save();render();toast('Dikembalikan')}}
 function del(k,id){undo=JSON.stringify(S);if(k==='tx'){const t=S.tx.find(x=>x.id===id);if(t)txEffect(t,-1)}S[k]=S[k].filter(x=>x.id!==id);if(k==='cards'&&cardSel===id)cardSel=null;save();render();toast('Dihapus',1)}
 function clearAll(){undo=JSON.stringify(S);S={seed:false,tx:[],ins:[],cards:[]};save();render();toast('Data contoh dihapus',1)}
@@ -646,7 +681,7 @@ function onPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new F
 function drawPrev(){const e=$('#phprev');if(!e)return;const ph=form.photo||(!form.photoDel&&form.edit&&photos[form.edit]);
  e.innerHTML=(ph?`<div class="phv" style="background-image:url(${ph})"></div>`:'')+`<div class="phrow"><label class="btn ghost sm" for="f_photo">${ic('image',16)} ${ph?'Ganti foto':'Pilih foto'}</label>${ph?`<button type="button" class="btn ghost sm" onclick="form.photo=null;form.photoDel=true;drawPrev()">Hapus foto</button>`:''}</div>`}
 function drawSheet(){const t=form.type;let f='';
- if(t==='in'||t==='out'){f=`<label class="fl" for="f_amt">Nominal</label><input id="f_amt" class="amtin" inputmode="numeric" placeholder="0" oninput="fmt(this)"><div class="fl">Kategori</div><div class="chips" id="cats">${catList(t).map(c=>`<button type="button" class="chip" data-c="${esc(c[0])}" onclick="pick(this.dataset.c)">${c[1]} ${esc(c[0])}</button>`).join('')}</div><label class="fl" for="f_newcat">Atau buat kategori baru</label><input id="f_newcat" placeholder="Contoh: Hewan peliharaan" maxlength="20">${t==='out'&&!form.payTx&&S.cards.length?viaHTML():''}<label class="fl" for="f_note">Catatan (boleh kosong)</label><input id="f_note" placeholder="Contoh: makan siang" maxlength="40"><label class="fl" for="f_date">Tanggal</label><input id="f_date" type="date" value="${today()}">`}
+ if(t==='in'||t==='out'){f=`<label class="fl" for="f_amt">Nominal</label><input id="f_amt" class="amtin" inputmode="numeric" placeholder="0" oninput="fmt(this)"><div class="fl">Kategori</div><div class="chips" id="cats">${catList(t).map(c=>`<button type="button" class="chip" data-c="${esc(c[0])}" onclick="pick(this.dataset.c)">${c[1]} ${esc(c[0])}</button>`).join('')}</div><button type="button" class="lnk" style="margin:-6px 0 0 4px" onclick="openCats('${t}')">Ubah atau hapus kategori</button><label class="fl" for="f_newcat">Atau buat kategori baru</label><input id="f_newcat" placeholder="Contoh: Hewan peliharaan" maxlength="20">${t==='out'&&!form.payTx&&S.cards.length?viaHTML():''}<label class="fl" for="f_note">Catatan (boleh kosong)</label><input id="f_note" placeholder="Contoh: makan siang" maxlength="40"><label class="fl" for="f_date">Tanggal</label><input id="f_date" type="date" value="${today()}">`}
  else if(t==='ins'){f=`<label class="fl" for="f_name">Nama cicilan</label><input id="f_name" placeholder="Contoh: Motor, HP, Laptop" maxlength="30"><label class="fl" for="f_amt">Cicilan per bulan</label><input id="f_amt" class="amtin" inputmode="numeric" placeholder="0" oninput="fmt(this)"><div class="two"><div><label class="fl" for="f_ten">Lama cicilan (bulan)</label><input id="f_ten" inputmode="numeric" placeholder="12"></div><div><label class="fl" for="f_paid">Sudah dibayar (bulan)</label><input id="f_paid" inputmode="numeric" placeholder="0"></div></div><label class="fl" for="f_day">Tanggal jatuh tempo, berulang tiap bulan (opsional)</label><input id="f_day" type="date">${S.cards.length?viaHTML():''}`}
  else{f=`<div style="margin-top:12px"><label class="btn ghost" for="f_pdf">${ic('doc',18)} Isi dari PDF tagihan</label><input type="file" id="f_pdf" accept="application/pdf,.pdf" hidden onchange="onPdf(this)"><div id="pdfres"></div></div><label class="fl" for="f_name">Nama kartu</label><input id="f_name" placeholder="Contoh: BCA" maxlength="30"><label class="fl" for="f_amt">Jumlah tagihan</label><input id="f_amt" class="amtin" inputmode="numeric" placeholder="0" oninput="fmt(this)"><div class="two"><div><label class="fl" for="f_pd">Sudah dibayar (Rp)</label><input id="f_pd" inputmode="numeric" placeholder="0" oninput="fmt(this)"></div><div><label class="fl" for="f_l4">4 digit terakhir</label><input id="f_l4" inputmode="numeric" maxlength="4" placeholder="1234" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,4)"></div></div><label class="fl" for="f_min">Pembayaran minimum (opsional)</label><input id="f_min" inputmode="numeric" placeholder="Lihat lembar tagihan bank" oninput="fmt(this)"><label class="fl" for="f_date">Tanggal jatuh tempo</label><input id="f_date" type="date" value="${off(7)}">
  <div class="fl">Warna kartu</div><div id="ccprev"></div><div class="sw">${CKEYS.map(k=>`<button type="button" class="swb ${form.col===k?'on':''}" data-k="${k}" style="background:linear-gradient(135deg,${CCOL[k][0]},${CCOL[k][1]})" aria-label="Warna ${CNAME[k]}" onclick="pickCol('${k}')"></button>`).join('')}<label class="swb swc ${isHex(form.col)?'on':''}" id="swc" title="Pilih warna sendiri" style="${isHex(form.col)?'background:'+form.col:''}"><input type="color" id="f_colc" value="${isHex(form.col)?form.col:'#4f7fe0'}" oninput="pickCustom(this.value)" aria-label="Pilih warna sendiri"></label></div><p class="hint">Ketuk lingkaran pelangi di ujung untuk memilih warna sendiri. Kalau tidak ada yang dipilih, warna dipilih otomatis.</p>
@@ -663,7 +698,7 @@ function openEditIns(id){const x=S.ins.find(i=>i.id===id);if(!x)return;form={typ
 function openEditCard(id){const c=S.cards.find(x=>x.id===id);if(!c)return;pdfR=null;form={type:'card',cat:'',edit:id,col:c.col||''};drawSheet();$('#f_name').value=c.name;$('#f_amt').value=nf(c.amt);$('#f_pd').value=c.paidAmt?nf(c.paidAmt):'';$('#f_l4').value=c.l4||'';$('#f_min').value=c.min?nf(c.min):'';$('#f_date').value=c.due;drawCcPrev();$('#ov').classList.add('on')}
 function submit(){const t=form.type,g=id=>(($('#'+id)||{}).value||''),num=id=>+g(id).replace(/\./g,'')||0,err=m=>{$('#err').textContent=m};let msg='Tersimpan';
  if(t==='in'||t==='out'){const a=num('f_amt'),nc=g('f_newcat').trim(),c=nc||form.cat;if(!a)return err('Isi nominalnya dulu ya.');if(!c)return err('Pilih kategori atau buat yang baru ya.');
-  if(nc){S.cc=S.cc||{in:[],out:[]};S.cc[t]=S.cc[t]||[];if(!S.cc[t].includes(nc)&&!CATS[t].some(x=>x[0]===nc))S.cc[t].push(nc)}
+  if(nc)addCatName(t,nc)
   const o={type:t,amount:a,cat:c,note:g('f_note').trim(),date:g('f_date')||today()};ym=o.date.slice(0,7);
   const vc=t==='out'?S.cards.find(x=>x.id===form.via):null;if(vc){o.card=vc.id;o.cn=vc.name}
   if(form.edit){const x=S.tx.find(y=>y.id===form.edit);if(x){txEffect(x,-1);if(!vc){delete x.card;delete x.cn}Object.assign(x,o);txEffect(x,1)}}else{const x={id:uid(),...o};S.tx.push(x);txEffect(x,1)}
