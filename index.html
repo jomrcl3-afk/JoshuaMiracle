@@ -179,7 +179,7 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px soli
 .cb{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--mute);font-size:10px;font-weight:700}
 .cb i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;opacity:.35}
 .cb.on i{opacity:1}.cb.on{color:var(--ink)}
-.qbar,.drow{width:min(100%,360px)}.drow{display:flex;gap:8px;align-items:center}.dock .nav{flex:1;min-width:0;justify-content:space-between}.dock .nav button{min-width:44px;padding:0 10px}.dock .nav button.on{padding:0 14px}.qplus{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .2s}.qplus:active{transform:scale(.92)}body.qo .qplus{transform:rotate(45deg)}.qbar{animation:up .22s ease}.qcard{display:flex;gap:8px;align-items:center;margin-bottom:8px}.qseg{flex:1;margin:0;background:var(--surface);border:1px solid var(--line)}.qseg button{padding:8px 10px}.qx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}.qx svg{transform:rotate(45deg)}.qprev .lnk{padding:0;font-size:13px;color:var(--accent);text-decoration:underline}
+.qbar,.drow{width:min(100%,360px)}.drow{display:flex;gap:8px;align-items:center}.dock .nav{flex:1;min-width:0;justify-content:space-between}.dock .nav button{min-width:44px;padding:0 10px}.dock .nav button.on{padding:0 14px}.qplus{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .2s}.qplus:active{transform:scale(.92)}body.qo .qplus{transform:rotate(45deg)}.qbar{animation:up .22s ease}.qprev .lnk{padding:0;font-size:13px;color:var(--accent);text-decoration:underline}
 .qwrap{max-width:448px;margin:0 auto;pointer-events:auto}
 .quick{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 16px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .quick:focus-within{border-color:var(--accent)}.quick .qsend{width:40px;height:40px;background:var(--btn);color:var(--btn-ink);border-color:transparent;transition:transform .15s}.quick .rb:active{transform:scale(.92)}
@@ -206,7 +206,7 @@ body.qf .drow{display:none}body.qo .toast{bottom:auto;top:calc(16px + env(safe-a
  <section class="view" id="v-ins"></section>
  <section class="view" id="v-card"></section>
 </main>
-<div class="dock"><div class="qbar" id="qbar" hidden><p class="qprev" id="qprev"></p><div class="qcard"><div class="seg qseg" id="qseg"><button class="on" data-t="out" onmousedown="event.preventDefault()" onclick="qType('out')">Pengeluaran</button><button data-t="in" onmousedown="event.preventDefault()" onclick="qType('in')">Pemasukan</button></div><button class="qx" onmousedown="event.preventDefault()" onclick="qOpen(0)" aria-label="Tutup"></button></div><div class="quick"><input id="qin" placeholder="makan 25rb tlj" autocomplete="off" enterkeyhint="send" aria-label="Ketik catatan" oninput="qPrev()" onfocus="qFocus(1)" onblur="setTimeout(()=>qFocus(0),150)" onkeydown="if(event.key==='Enter'){event.preventDefault();qSave()}else if(event.key==='Escape')qOpen(0)"><button class="rb qsend" onmousedown="event.preventDefault()" onclick="qSave()" aria-label="Catat"></button></div></div>
+<div class="dock"><div class="qbar" id="qbar" hidden><p class="qprev" id="qprev"></p><div class="quick"><input id="qin" placeholder="Ketik: makan 25rb atau gaji 5jt" autocomplete="off" enterkeyhint="send" aria-label="Ketik catatan" oninput="qPrev()" onfocus="qFocus(1)" onblur="setTimeout(()=>qFocus(0),150)" onkeydown="if(event.key==='Enter'){event.preventDefault();qSave()}else if(event.key==='Escape')qOpen(0)"><button class="rb qsend" onmousedown="event.preventDefault()" onclick="qSave()" aria-label="Catat"></button></div></div>
 <div class="drow"><nav class="nav" id="nav" aria-label="Menu utama"></nav><button class="qplus" id="qplus" onclick="qOpen(!document.body.classList.contains('qo'))" aria-label="Catat pemasukan atau pengeluaran"></button></div></div>
 <div class="ov" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -530,28 +530,40 @@ function applyPdf(r){pdfR=r;form.pdf=true;const box=$('#pdfres'),adj=pdfAdj(),mi
 function pdfPick(b){const k=b.dataset.k,v=+b.dataset.v;b.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));if(k==='total')$('#f_amt').value=nf(v+pdfAdj().add);else $('#f_min').value=nf(v)}
 /* ketik cepat */
 const QALIAS={jajan:'Makan',kopi:'Makan',minum:'Makan',sarapan:'Makan',bbm:'Transport',parkir:'Transport',ojek:'Transport',grab:'Transport',gojek:'Transport',obat:'Kesehatan',dokter:'Kesehatan',listrik:'Rumah',internet:'Rumah',nonton:'Hiburan'};
-function parseQuick(raw){let s=' '+raw.trim()+' ',type='out',card=null,miss='',date=today(),amt=0;if(!raw.trim())return null;
- if(/^\s*\+/.test(s)){type='in';s=s.replace(/^\s*\+/,' ')}
+const QINA={gaji:'Gaji',gajian:'Gaji',lembur:'Gaji',tunjangan:'Gaji',insentif:'Gaji',thr:'Gaji',honor:'Gaji',bonus:'Bonus',hadiah:'Bonus',angpao:'Bonus',angpau:'Bonus',cashback:'Bonus',jual:'Usaha',jualan:'Usaha',untung:'Usaha',komisi:'Usaha',orderan:'Usaha',dividen:'Investasi',bunga:'Investasi',terima:'',diterima:'',dapat:'',dapet:'',masuk:'',kiriman:'',transferan:'',refund:'',pendapatan:'',kembalian:''};
+let QH=null;
+function qHist(){const k=S.tx.length+':'+(S.tx.length?S.tx[S.tx.length-1].id:'');if(QH&&QH.k===k)return QH;const w={},n={};
+ S.tx.forEach(t=>{if(isPay(t)||isAdj(t))return;const key=t.type+'|'+t.cat,note=(t.note||'').toLowerCase().trim();if(!note)return;
+  (n[note]=n[note]||{})[key]=(n[note][key]||0)+1;new Set(note.split(/\s+/)).forEach(x=>{if(x.length>=3)(w[x]=w[x]||{})[key]=(w[x][key]||0)+1})});
+ return QH={k,w,n}}
+function parseQuick(raw){let s=' '+raw.trim()+' ',force='',card=null,miss='',date=today(),amt=0;if(!raw.trim())return null;
+ if(/^\s*\+/.test(s)){force='in';s=s.replace(/^\s*\+/,' ')}else if(/^\s*-(?!\d)/.test(s)){force='out';s=s.replace(/^\s*-/,' ')}
  s=s.replace(/\s@(\S+)/,(m,n)=>{const k=n.toLowerCase();card=S.cards.find(c=>c.name.toLowerCase().replace(/\s+/g,'').startsWith(k))||null;if(!card)miss=n;return' '});
+ if((card||miss)&&!force)force='out';
  s=s.replace(/\s(kemarin|kmrn)\s/i,()=>{const d=new Date();d.setDate(d.getDate()-1);date=ds(d);return' '});
  s=s.replace(/\s(\d+(?:[.,]\d+)*)\s*(rb|ribu|k|jt|juta)?(?=\s)/i,(m,n,u)=>{u=(u||'').toLowerCase();if(u){const v=parseFloat(n.replace(/\./g,'').replace(',','.'))||0;amt=Math.round(v*(/^j/.test(u)?1e6:1e3))}else amt=+n.replace(/[.,]/g,'');return' '});
- const w=s.trim().split(/\s+/).filter(Boolean),lw=w.map(x=>x.toLowerCase());
- const find=(t,q)=>catList(t).find(c=>c[0].toLowerCase()===q)||(q.length>=3?catList(t).find(c=>c[0].toLowerCase().startsWith(q)):null);
- let c=null,used=0;
- for(const t of type==='in'?['in']:['out','in']){if(lw.length>1&&(c=find(t,lw[0]+' '+lw[1]))){used=2;type=t;break}if(lw.length&&(c=find(t,lw[0]))){used=1;type=t;break}}
- if(!c&&type==='out'&&lw.length&&QALIAS[lw[0]]&&catList('out').some(x=>x[0]===QALIAS[lw[0]])){c=cat('out',QALIAS[lw[0]]);used=0}
- const note=w.slice(used).join(' ');return{type,cat:c?c[0]:'Lainnya',amt,note:note?note[0].toUpperCase()+note.slice(1):'',date,card:type==='out'?card:null,miss}}
-const QHELP={out:'Contoh: <b>makan 25rb tlj</b> · <b>bensin 50rb @bni</b> · <b>parkir 2000 kemarin</b>',in:'Contoh: <b>gaji 5jt</b> · <b>bonus 500rb kemarin</b> · <b>jual hp 1,2jt</b>'};
-let qt='out';
-function qVal(){const v=$('#qin').value;return qt==='in'&&v.trim()&&!/^\s*\+/.test(v)?'+'+v:v}
-function qType(t){qt=t;document.querySelectorAll('#qseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#qin').placeholder=t==='in'?'gaji 5jt':'makan 25rb tlj';qPrev();$('#qin').focus()}
+ const w=s.trim().split(/\s+/).filter(Boolean),lw=w.map(x=>x.toLowerCase()),sc={},um={};
+ const has=(t,c)=>catList(t).some(x=>x[0]===c);
+ const add=(t,c,v,at,len)=>{if(force&&t!==force)return;const k=t+'|'+c;sc[k]=(sc[k]||0)+v;if(at!=null&&!um[k])um[k]=[at,len]};
+ ['out','in'].forEach(t=>catList(t).forEach(c=>{const nm=c[0].toLowerCase();if(nm==='lainnya'||nm==='penyesuaian')return;const p=nm.split(' ');
+  for(let i=0;i+p.length<=lw.length;i++)if(lw.slice(i,i+p.length).join(' ')===nm){add(t,c[0],i?160:200,i,p.length);return}
+  if(p.length===1)for(let i=0;i<lw.length;i++)if(lw[i].length>=3&&nm.startsWith(lw[i])){add(t,c[0],i?40:60,i,1);return}}));
+ lw.forEach(x=>{const a=QALIAS[x];if(a&&has('out',a))add('out',a,50);const b=QINA[x];if(b!=null)add('in',b&&has('in',b)?b:'Lainnya',45)});
+ const H=qHist(),ph=lw.join(' ');
+ if(H.n[ph])for(const k in H.n[ph]){const[t,c]=k.split('|');add(t,c,Math.min(90,30*H.n[ph][k]))}
+ lw.forEach(x=>{const h=H.w[x];if(h)for(const k in h){const[t,c]=k.split('|');add(t,c,Math.min(40,10*h[k]))}});
+ let best=null;for(const k in sc)if(!best||sc[k]>sc[best]||(sc[k]===sc[best]&&k.startsWith('out')))best=k;
+ const[type,cn]=best?best.split('|'):[force||'out','Lainnya'],u=best&&um[best];
+ const nw=u?w.filter((x,i)=>i<u[0]||i>=u[0]+u[1]):w,note=nw.join(' ');
+ return{type,cat:cn,amt,note:note?note[0].toUpperCase()+note.slice(1):'',date,card:type==='out'?card:null,miss}}
+const QHELP='Contoh: <b>makan 25rb tlj</b> · <b>gaji 5jt</b> · <b>bensin 50rb @bni</b> · <b>parkir 2000 kemarin</b>';
 function qOpen(on){document.body.classList.toggle('qo',!!on);$('#qbar').hidden=!on;$('#qplus').setAttribute('aria-expanded',!!on);if(on){qPrev();$('#qin').focus()}else{$('#qin').value='';$('#qin').blur();document.body.classList.remove('qf')}}
 function qFocus(on){document.body.classList.toggle('qf',!!on);if(!on&&!$('#qin').value.trim()&&document.activeElement!==$('#qin'))qOpen(0);else qPrev()}
-function qFull(){const t=qt;qOpen(0);openSheet(t)}
-function qPrev(){const e=$('#qprev'),r=parseQuick(qVal());
- if(!r){e.innerHTML=QHELP[qt]+' · <button class="lnk" onmousedown="event.preventDefault()" onclick="qFull()">Pakai form lengkap</button>';return}
+function qFull(){const r=parseQuick($('#qin').value);qOpen(0);openSheet(r?r.type:'out')}
+function qPrev(){const e=$('#qprev'),r=parseQuick($('#qin').value);
+ if(!r){e.innerHTML=QHELP+' · <button class="lnk" onmousedown="event.preventDefault()" onclick="qFull()">Pakai form lengkap</button>';return}
  e.innerHTML=`${r.type==='in'?'Pemasukan':'Pengeluaran'} · <b>${esc(r.cat)}</b> · ${r.amt?'<b>'+rp(r.amt)+'</b>':'<span class="neg">nominal belum ada</span>'}${r.note?' · '+esc(r.note):''}${r.card?' · via '+esc(r.card.name):''}${r.miss?' · <span class="neg">kartu "'+esc(r.miss)+'" tidak ada</span>':''}${r.date!==today()?' · kemarin':''}`}
-function qSave(){const i=$('#qin'),r=parseQuick(qVal());if(!r){i.focus();return}if(!r.amt||r.miss){qPrev();return}
+function qSave(){const i=$('#qin'),r=parseQuick(i.value);if(!r){i.focus();return}if(!r.amt||r.miss){qPrev();return}
  undo=JSON.stringify(S);const x={id:uid(),type:r.type,cat:r.cat,amount:r.amt,note:r.note,date:r.date};if(r.card){x.card=r.card.id;x.cn=r.card.name}S.tx.push(x);txEffect(x,1);ym=r.date.slice(0,7);save();render();
  i.value='';qPrev();toast('Tercatat: '+r.cat+' '+rp(r.amt)+(r.card?' via '+r.card.name:''),1)}
 function payAmt(c,v){if(v<=0)return;v=Math.min(v,cSisa(c));c.paidAmt=(c.paidAmt||0)+v;c.paid=c.paidAmt>=c.amt;S.tx.push({id:uid(),type:'out',cat:'Kartu kredit',amount:v,note:'Bayar '+c.name,date:today(),pay:c.id});save();render();toast(c.paid?'Tagihan lunas, lega!':'Terbayar '+rp(v)+'. Sisa '+rp(cSisa(c)))}
@@ -666,7 +678,7 @@ function submit(){const t=form.type,g=id=>(($('#'+id)||{}).value||''),num=id=>+g
   else if(form.photoDel&&photos[id]){delete photos[id];savePhotos()}
   cardSel=id;tab='card'}
  save();closeSheet();render();toast(msg)}
-applyTheme();$('#b-sync').innerHTML=ic('cloud',19);$('#qbar .qsend').innerHTML=ic('send',17);$('#qplus').innerHTML=ic('plus',24);$('#qbar .qx').innerHTML=ic('plus',18);$('#b-bell').insertAdjacentHTML('afterbegin',ic('bell',19));
+applyTheme();$('#b-sync').innerHTML=ic('cloud',19);$('#qbar .qsend').innerHTML=ic('send',17);$('#qplus').innerHTML=ic('plus',24);$('#b-bell').insertAdjacentHTML('afterbegin',ic('bell',19));
 try{localStorage.removeItem('cashflow-inbox')}catch(e){}
 S=load();render();pull();
 </script></body></html>
